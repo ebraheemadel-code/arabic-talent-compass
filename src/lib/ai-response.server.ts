@@ -7,7 +7,6 @@ export async function collectAiResponse(payload: OpenAIAstraResponsesFields & { 
   for await (const event of stream) {
     if (event.type === 'response.output_text.delta') text += event.delta;
     else if (event.type === 'response.refusal.delta') throw new Error('تعذّر إكمال هذا الطلب.');
-    else if (event.type === 'response.failed') throw new Error('تعذّر إكمال استجابة التحليل.');
   }
   if (!text.trim()) throw new Error('لم تُرجع خدمة التحليل نتيجة.');
   return text;
