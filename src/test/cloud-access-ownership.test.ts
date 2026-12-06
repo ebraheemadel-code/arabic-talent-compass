@@ -73,7 +73,7 @@ describe("Public application protections", () => {
   });
 
   it("blocks an applicant once Cloud reports the rate limit is reached", async () => {
-    rpc.mockResolvedValueOnce({ data: null }).mockResolvedValueOnce({ data: 120 });
+    rpc.mockResolvedValueOnce({ data: 0 }).mockResolvedValueOnce({ data: 120 });
     expect(await store.checkPublicApplyRateLimit("1.2.3.4")).toEqual({ ok: true });
     expect(await store.checkPublicApplyRateLimit("1.2.3.4")).toEqual({ ok: false, retryAfterSeconds: 120 });
     const [, args] = rpc.mock.calls[0] as [string, { _key: string }];
